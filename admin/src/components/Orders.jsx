@@ -42,6 +42,15 @@ const Orders = ({ token }) => {
     }
   }
 
+  const deleteOrder = async(orderId) =>{
+    try {
+      await axios.post(backendUrl + '/api/order/delete', {orderId}, {headers: {token}})
+      fetchAllOrders()
+    } catch (error) {
+      console.log('Delete failed:', error);
+    }
+  }
+
   useEffect(() => {
     fetchAllOrders();
   }, [token])
@@ -52,7 +61,7 @@ const Orders = ({ token }) => {
       <div>
         {
           orders.map((order, index) => (
-            <div className='grid grid-cols-1 sm:grid-cols-[0.5fr_2fr_1fr] lg:grid-cols-[0.5fr_2fr_1fr_1fr_1fr] gap-3 items-start border-2 border-gray-200 p-5 md:p-8 my-3 md:my-4 text-xs sm:text-sm text-gray-700' key={index}>
+            <div className='grid grid-cols-1 sm:grid-cols-[0.5fr_2fr_1fr] lg:grid-cols-[0.5fr_2fr_1fr_1fr_1fr_0.5fr] gap-3 items-start border-2 border-gray-200 p-5 md:p-8 my-3 md:my-4 text-xs sm:text-sm text-gray-700' key={index}>
               <div className='border border-gray-300 w-15 py-2 flex justify-center items-center'>
               <BsBoxSeamFill className='text-3xl' />
               </div>
@@ -89,6 +98,12 @@ const Orders = ({ token }) => {
                 <option value="Out for Delivery">Out for Delivery</option>
                 <option value="Delivered">Delivered</option>
               </select>
+              <button 
+                onClick={() => deleteOrder(order._id)} 
+                className='bg-red-500 text-white px-3 py-2 text-xs rounded hover:bg-red-600 h-fit'
+              >
+                Delete
+              </button>
             </div>
           ))
         } 

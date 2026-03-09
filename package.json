@@ -1,0 +1,20 @@
+{
+  "name": "dailydeals",
+  "version": "1.0.0",
+  "description": "Complete E-commerce Platform",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\" \"npm run admin\"",
+    "server": "cd server && npm start",
+    "client": "cd client && npm run dev",
+    "admin": "cd admin && npm run dev",
+    "install-all": "npm install && cd server && npm install && cd ../client && npm install && cd ../admin && npm install",
+    "build": "cd client && npm run build && cd ../admin && npm run build"
+  },
+  "keywords": ["ecommerce", "react", "nodejs", "mongodb"],
+  "author": "DailyDeals Team",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

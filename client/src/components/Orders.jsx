@@ -8,15 +8,18 @@ const Orders = () => {
 
   const { backendUrl, token, currency } = useContext(ShopContext);
   const [orderData, setOrderData] = useState([])
+  const [loading, setLoading] = useState(true)
 
   const loadOrderData = async() =>{
     try {
+      setLoading(true);
       if(!token){
+        toast.error('Please login to view orders');
+        setLoading(false);
         return null;
       }
 
       const response = await axios.post(backendUrl + '/api/order/userorders', {}, {headers:{token}})
-      console.log(response.data);
       
       if(response.data.success){
         let allOrderItem = [];
@@ -26,16 +29,37 @@ const Orders = () => {
               item['payment'] = order.payment
               item['paymentMethod'] = order.paymentMethod
               item['date'] = order.date
+              item['orderId'] = order._id
               allOrderItem.push(item);
           })
         })
         setOrderData(allOrderItem.reverse())
+      } else {
+        toast.error(response.data.message || 'Failed to load orders');
       }
 
-
     } catch (error) {
-      console.log(error) ;
-      toast.error(error.message);
+      console.log(error);
+      toast.error('Failed to load orders. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  const cancelOrder = async (orderId) => {
+    try {
+      console.log('Cancelling order:', orderId);
+      const response = await axios.post(backendUrl + '/api/order/cancel', { orderId }, { headers: { token } });
+      console.log('Cancel response:', response.data);
+      if (response.data.success) {
+        toast.success('Order cancelled successfully');
+        loadOrderData();
+      } else {
+        toast.error(response.data.message || 'Failed to cancel order');
+      }
+    } catch (error) {
+      console.log('Cancel error:', error);
+      toast.error('Failed to cancel order');
     }
   }
 
@@ -50,7 +74,16 @@ const Orders = () => {
       </div>
 
       <div>
-        {
+        {loading ? (
+          <div className='flex justify-center items-center py-20'>
+            <div className='w-8 h-8 border-4 border-gray-300 border-t-gray-600 rounded-full animate-spin'></div>
+          </div>
+        ) : orderData.length === 0 ? (
+          <div className='text-center py-20'>
+            <p className='text-gray-500 text-lg'>No orders found</p>
+            <p className='text-gray-400 mt-2'>Start shopping to see your orders here</p>
+          </div>
+        ) : (
           orderData.map((item, index) => (
             <div key={index} className='py-4 border-t border-b text-gray-700 flex flex-col md:!flex-row md:!items-center md:!justify-between gap-4'>
               <div className='flex items-start gap-6 text-sm'>
@@ -69,14 +102,23 @@ const Orders = () => {
 
               <div className='md:!w-1/2 flex justify-between'>
                 <div className='flex items-center gap-2'>
-                  <p className='min-w-2 h-2 rounded-full bg-green-500'></p>
+                  <p className={`min-w-2 h-2 rounded-full ${item.status === 'Cancelled' ? 'bg-red-500' : item.status === 'Delivered' ? 'bg-green-500' : 'bg-yellow-500'}`}></p>
                   <p className='text-sm md:!text-base'>{item.status}</p>
                 </div>
-                <button onClick={loadOrderData} className='border px-4 pr-2 py-2 text-sm font-medium rounded-sm'>Track order</button>
+                <div className='flex gap-2'>
+                  <button onClick={loadOrderData} className='border px-4 py-2 text-sm font-medium rounded-sm'>Track order</button>
+                  <button 
+                    onClick={() => cancelOrder(item.orderId)} 
+                    className='bg-red-500 text-white px-4 py-2 text-sm font-medium rounded-sm hover:bg-red-600'
+                    disabled={item.status === 'Cancelled' || item.status === 'Delivered'}
+                  >
+                    {item.status === 'Cancelled' ? 'Cancelled' : item.status === 'Delivered' ? 'Delivered' : 'Cancel'}
+                  </button>
+                </div>
               </div>
             </div>
           ))
-        }
+        )}
       </div>
     </div>
   )

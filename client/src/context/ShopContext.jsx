@@ -122,8 +122,8 @@ const ShopContextProvider = (props) => {
         toast.error(response.data.message);
       }
     } catch (error) {
-      console.log(err);
-      toast.error(error.message);
+      console.log(error);
+      toast.error('Failed to load products');
     }
   };
 
@@ -157,6 +157,7 @@ const ShopContextProvider = (props) => {
     getCartCount,
     updateQuantity,
     getCartAmount,
+    getProductsData,
     backendUrl,
     token,
     setToken,

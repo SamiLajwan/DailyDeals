@@ -2,6 +2,7 @@ import React, { useContext, useState } from "react";
 import Title from "./Title";
 import CartTotal from "./CartTotal";
 import razorpaylogo from "../assets/razorpaylogo.png";
+import stripelogo from "../assets/stripelogo.png";
 import { ShopContext } from "../context/ShopContext";
 import axios from "axios"
 import { toast } from "react-toastify";
@@ -113,6 +114,16 @@ const PlaceOrder = () => {
           const responseRazorpay = await axios.post(backendUrl + '/api/order/razorpay', orderData, {headers:{token}});
           if(responseRazorpay.data.success){
             initPay(responseRazorpay.data.order);
+          }
+        break;
+
+        case 'stripe':
+          const responseStripe = await axios.post(backendUrl + '/api/order/stripe', orderData, {headers:{token}});
+          if(responseStripe.data.success){
+            const {session_url} = responseStripe.data;
+            window.location.replace(session_url);
+          } else {
+            toast.error(responseStripe.data.message);
           }
         break;
 
@@ -239,12 +250,21 @@ const PlaceOrder = () => {
           {/* --------------Payment selection method--------------- */}
           <div className="flex gap-3 flex-col lg:!flex-row">
             <div
+              onClick={() => setMethod("stripe")}
+              className="flex items-center gap-3 border p-2 px-3 cursor-pointer"
+            >
+              <p
+                className={`min-w-3.5 h-3.5 border rounded-full ${method === "stripe" ? "bg-green-500" : ""}`}
+              ></p>
+              <img className="h-5 mx-4" src={stripelogo} alt="stripe" />
+            </div>
+
+            <div
               onClick={() => setMethod("razorpay")}
               className="flex items-center gap-3 border p-2 px-3 cursor-pointer"
             >
               <p
-                className={`min-w-3.5 h-3.5 border rounded-full ${method === "razorpay" ? "bg-green-500" : ""
-                  }`}
+                className={`min-w-3.5 h-3.5 border rounded-full ${method === "razorpay" ? "bg-green-500" : ""}`}
               ></p>
               <img className="h-5 mx-4" src={razorpaylogo} alt="razorpay" />
             </div>
@@ -254,8 +274,7 @@ const PlaceOrder = () => {
               className="flex items-center gap-3 border p-2 px-3 cursor-pointer"
             >
               <p
-                className={`min-w-3.5 h-3.5 border rounded-full ${method === "cod" ? "bg-green-500" : ""
-                  }`}
+                className={`min-w-3.5 h-3.5 border rounded-full ${method === "cod" ? "bg-green-500" : ""}`}
               ></p>
               <p className="text-gray-600 text-xs font-medium mx-4">
                 CASH ON DELIVERY

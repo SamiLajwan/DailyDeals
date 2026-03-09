@@ -2,10 +2,12 @@ import React, { useEffect, useState } from 'react'
 import { backendUrl, currency } from '../App'
 import axios from 'axios'
 import { toast } from 'react-toastify'
+import { useNavigate } from 'react-router-dom'
 
 const List = ({token}) => {
 
   const [list, setList] = useState([])
+  const navigate = useNavigate()
 
   const fetchList = async()=>{
     try {
@@ -52,7 +54,7 @@ const List = ({token}) => {
           <b>Name</b>
           <b className='text-center'>Category</b>
           <b className='text-center'>Price</b>
-          <b className='text-center'>Action</b>
+          <b className='text-center'>Actions</b>
         </div>
 
         {/* --------------List product---------------- */}
@@ -64,7 +66,10 @@ const List = ({token}) => {
               <p>{item.name}</p>
               <p className='text-center'>{item.category}</p>
               <p className='text-center'>{currency}{item.price}</p>
-              <p onClick={()=>removeProduct(item._id)} className='text-right md:text-center cursor-pointer text-lg'>X</p>
+              <div className='text-right md:text-center flex gap-2 justify-center'>
+                <button onClick={()=>navigate(`/edit/${item._id}`)} className='bg-blue-500 text-white px-2 py-1 text-xs rounded hover:bg-blue-600'>Edit</button>
+                <button onClick={()=>removeProduct(item._id)} className='bg-red-500 text-white px-2 py-1 text-xs rounded hover:bg-red-600'>Delete</button>
+              </div>
             </div>
           ))
         }

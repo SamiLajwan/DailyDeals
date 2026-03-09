@@ -35,4 +35,27 @@ app.get("/", (req,res)=>{
 
 
 
-app.listen(port, ()=> console.log("server started on port : " + port))
+const server = app.listen(port, ()=> console.log("server started on port : " + port))
+
+// Handle server errors
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    console.error(`Port ${port} is already in use. Please kill the existing process or use a different port.`)
+    process.exit(1)
+  } else {
+    console.error('Server error:', err)
+    process.exit(1)
+  }
+})
+
+// Handle uncaught exceptions
+process.on('uncaughtException', (err) => {
+  console.error('Uncaught Exception:', err)
+  process.exit(1)
+})
+
+// Handle unhandled promise rejections
+process.on('unhandledRejection', (err) => {
+  console.error('Unhandled Rejection:', err)
+  process.exit(1)
+})

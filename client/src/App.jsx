@@ -12,7 +12,10 @@ import Orders from "./components/Orders";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Search from "./components/Search";
-import { ToastContainer, toast } from 'react-toastify';
+import { ToastContainer } from 'react-toastify';
+import PrivacyPolicy from "./components/PrivacyPolicy.jsx";
+import Verify from "./components/Verify.jsx";
+import Profile from "./components/Profile.jsx";
 
 function App() {
   return (
@@ -24,12 +27,15 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/collection" element={<Collection />} />
         <Route path="/about" element={<About />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/login" element={<Login />} />
-        <Route path="product/:productId" element={<Product />} />
+        <Route path="/product/:productId" element={<Product />} />
         <Route path="/place-order" element={<PlaceOrder />} />
         <Route path="/orders" element={<Orders />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/verify" element={<Verify />} />
       </Routes>
       <Footer />
     </div>
