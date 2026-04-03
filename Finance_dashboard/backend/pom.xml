@@ -7,7 +7,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.2.0</version>
+        <version>3.4.1</version>
     </parent>
 
     <groupId>com.finance</groupId>
@@ -16,7 +16,7 @@
     <name>Finance Dashboard</name>
 
     <properties>
-        <java.version>25</java.version>
+        <java.version>21</java.version>
         <jjwt.version>0.11.5</jjwt.version>
     </properties>
 
