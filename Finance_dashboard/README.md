@@ -355,4 +355,4 @@ Access the database browser at **http://localhost:8080/h2-console**
 
 © 2026 Abdul Sami. All rights reserved.
 =======
->>>>>>> 6172345c32060dbfe9ff574f4639136830bb483e
+
